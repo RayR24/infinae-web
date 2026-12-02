@@ -6,6 +6,17 @@ import Footer from "../components/Footer.astro";
 
 const description =
   "Private etiquette training designed around the situations you want to feel more confident in. One to one and small group sessions covering dining, social and professional etiquette.";
+
+const coverItems = [
+  "Dining etiquette and table manners",
+  "Hosting and welcoming guests",
+  "Professional and executive dining",
+  "Introductions and conversation",
+  "Posture, presence and personal presentation",
+  "Etiquette across different cultures",
+  "Service and guest interaction",
+  "Formal occasions and social settings",
+];
 ---
 
 <BaseLayout title="Bespoke Etiquette" description={description}>
@@ -24,127 +35,157 @@ const description =
     </header>
 
     <!-- OPENING -->
-    <section class="opening">
+    <section class="opening" aria-label="Introduction">
       <div class="opening__inner">
-        <p class="lede">
-          Infinae offers one to one and small group sessions covering dining, social and professional etiquette in a practical and considered way.
-        </p>
         <p>
-          The aim is not to teach rigid rules. It is to help you understand how to move through different settings with more awareness, confidence and ease.
+          Not everyone feels comfortable at formal dinners, business events or in
+          unfamiliar social settings. Infinae offers private and small group
+          lessons to help you understand what to do, how to interact with others
+          and feel more at ease in different situations.
         </p>
-        <a href="mailto:hello@infinae.co.za" class="btn btn--primary">Enquire About a Session</a>
       </div>
     </section>
 
     <!-- WHAT WE COVER -->
-    <section class="pillars">
-      <h2 class="pillars__title">What We Cover</h2>
-      <p class="pillars__intro">
-        Sessions are tailored to the individual or group and may include:
-      </p>
+    <section class="pillars" aria-labelledby="cover-title">
+      <h2 id="cover-title" class="pillars__title">What We Cover</h2>
+      <p class="pillars__intro">Learn the skills that matter to you.</p>
 
       <div class="pillar">
         <ul class="cover-list">
-          <li>Dining etiquette and table confidence</li>
-          <li>Hosting and receiving guests</li>
-          <li>Professional and executive dining</li>
-          <li>Introductions and social interaction</li>
-          <li>Posture, presence and personal presentation</li>
-          <li>International and cross cultural etiquette</li>
-          <li>Service behaviour and guest interaction</li>
-          <li>Formal occasions and social settings</li>
+          {coverItems.map((item) => (
+            <li>{item}</li>
+          ))}
         </ul>
         <p class="pillars__note">
-          The content is shaped around where you need greater confidence or preparation rather than following the same programme for every client.
+          Each session focuses on what you want to learn or improve.
         </p>
       </div>
     </section>
 
     <!-- PRIVATE LESSONS -->
-    <section class="opening">
+    <section class="opening" aria-labelledby="private-title">
       <div class="opening__inner">
-        <h2 class="opening__title">Private Lessons</h2>
+        <h2 id="private-title" class="opening__title">Private Lessons</h2>
+        <p class="opening__subtitle">Personal guidance at your own pace.</p>
         <p>
-          Private lessons are designed for individuals who want focused attention and practical guidance.
+          Whether you're preparing for a special dinner, an important meeting or simply want to feel more confident socially, private lessons focus on your individual needs.
         </p>
         <p>
-          They can be used to prepare for a specific occasion, build confidence over several sessions or strengthen areas that feel unfamiliar.
+          Sessions can take place in a private setting or over a meal, giving you the chance to practise what you've learned.
         </p>
-        <p>
-          Lessons may take place privately or in a suitable dining setting where the learning can be applied in real time.
-        </p>
-        <a href="mailto:hello@infinae.co.za" class="btn btn--primary">Enquire About Private Lessons</a>
       </div>
     </section>
 
-    <!-- COUPLES AND FAMILIES -->
-    <section class="pillars pillars--alt">
+    <!-- KIDS ETIQUETTE -->
+    <section class="pillars pillars--alt" aria-labelledby="kids-title">
       <article class="pillar">
-        <h2 class="pillar__title">Couples and Families</h2>
+        <h2 id="kids-title" class="pillar__title">Kids Etiquette</h2>
+        <p class="opening__subtitle">Good manners start young.</p>
         <p>
-          Etiquette can also be taught privately to couples and families.
+          Children may need help learning how to behave at the table, greet others and feel comfortable in social situations.
         </p>
         <p>
-          Sessions may focus on dining, hosting, social confidence, travel, formal occasions or helping younger family members feel more comfortable in adult settings.
+          Our lessons teach table manners, polite conversation, introductions and respectful behaviour through simple activities and practice suited to their age.
         </p>
         <p>
-          The approach is adapted to the age, experience and needs of the people taking part.
+          The aim is to help children develop good habits and confidence they can carry into everyday life.
         </p>
-        <a href="mailto:hello@infinae.co.za" class="btn btn--primary">Enquire About a Private Session</a>
       </article>
     </section>
 
     <!-- SMALL GROUPS AND MASTERCLASSES -->
-    <section class="opening">
+    <section class="opening" aria-labelledby="groups-title">
       <div class="opening__inner">
-        <h2 class="opening__title">Small Groups and Masterclasses</h2>
+        <h2 id="groups-title" class="opening__title">Small Groups &amp; Masterclasses</h2>
+        <p class="opening__subtitle">Learn together in a relaxed setting.</p>
         <p>
-          Infinae also offers tailored etiquette sessions for small groups.
+          We offer etiquette sessions for friends, private groups, young adults and corporate teams.
         </p>
         <p>
-          These may be suitable for private groups, executives, client gatherings, young adults or organisations looking for a more focused and personal format.
+          Whether you're preparing for a formal occasion, improving professional dining skills or learning how to host guests, we shape the session around your group's needs.
         </p>
-        <p>
-          Topics and structure are agreed before the session so the teaching remains relevant to the people in the room.
-        </p>
-        <a href="mailto:hello@infinae.co.za" class="btn btn--primary">Enquire About a Masterclass</a>
       </div>
     </section>
 
-    <!-- PRACTICAL, NOT PERFORMATIVE -->
-    <section class="pillars pillars--alt">
-      <article class="pillar">
-        <h2 class="pillar__title">Practical</h2>
-        <p>
-          Good etiquette should make people feel more comfortable, not more self conscious.
+    <!-- INTAKE (dark CTA + booking) -->
+    <section class="cta" id="consultation" aria-labelledby="consultation-title">
+      <div class="cta__inner">
+        <p class="eyebrow">How to get started</p>
+        <h2 id="consultation-title" class="cta__title">
+          Tell us what you'd like to learn
+        </h2>
+        <p class="cta__body">
+          We begin with a short conversation to understand what you need help with.
+          From there, we recommend the right lessons, topics and format for you.
         </p>
-        <p>
-          The purpose of the training is to help you understand the setting, read the room and respond appropriately without feeling as though you are performing a set of rules.
-        </p>
-        <p>
-          Confidence comes from knowing what to do, why it matters and when the rules can be adapted.
-        </p>
-      </article>
-    </section>
-
-    <!-- TAILORED TO YOU -->
-    <section class="opening">
-      <div class="opening__inner">
-        <p>
-          Every client begins with a short conversation.
-        </p>
-        <p>
-          We discuss what you want to improve, the settings you are preparing for and the areas where you would like more confidence. From there, Infinae recommends the most suitable format and focus.
-        </p>
-        <a href="mailto:hello@infinae.co.za" class="btn btn--primary">Request a Consultation</a>
+        <a href="mailto:hello@infinae.co.za?subject=Etiquette%20enquiry" class="btn btn--light">
+          Email Us
+        </a>
+        <p class="cta__or">Or book a time below</p>
       </div>
-    </section>
 
-    <!-- PULL QUOTE -->
-    <section class="pull" aria-hidden="true">
-      <blockquote class="pull__quote">
-        Beyond time. <em>Beyond taste.</em>
-      </blockquote>
+      <div id="cal-inline" class="cta__embed"></div>
+
+      <script is:inline>
+        (function (C, A, L) {
+          let p = function (a, ar) { a.q.push(ar); };
+          let d = C.document;
+          C.Cal = C.Cal || function () {
+            let cal = C.Cal;
+            let ar = arguments;
+            if (!cal.loaded) {
+              cal.ns = {};
+              cal.q = cal.q || [];
+              d.head.appendChild(d.createElement("script")).src = A;
+              cal.loaded = true;
+            }
+            if (ar[0] === L) {
+              const api = function () { p(api, arguments); };
+              const namespace = ar[1];
+              api.q = api.q || [];
+              if (typeof namespace === "string") {
+                cal.ns[namespace] = cal.ns[namespace] || api;
+                p(cal.ns[namespace], ar);
+                p(cal, ["initNamespace", namespace]);
+              } else p(cal, ar);
+              return;
+            }
+            p(cal, ar);
+          };
+        })(window, "https://app.cal.com/embed/embed.js", "init");
+
+        Cal("init", "etiquette", { origin: "https://cal.com" });
+
+        Cal.ns.etiquette("inline", {
+          elementOrSelector: "#cal-inline",
+          config: {
+            layout: "month_view",
+            theme: "light",
+          },
+          calLink: "infinae/etiquette-with-rinae",
+        });
+
+        Cal.ns.etiquette("ui", {
+          theme: "light",
+          hideEventTypeDetails: false,
+          layout: "month_view",
+          cssVarsPerTheme: {
+            light: {
+              "cal-brand": "#c9a961",
+              "cal-text": "#1a1715",
+              "cal-text-emphasis": "#1a1715",
+              "cal-bg": "#f6f1e8",
+              "cal-bg-emphasis": "#ede5d5",
+              "cal-border": "rgba(26, 23, 21, 0.12)",
+              "cal-border-booker": "rgba(26, 23, 21, 0.12)",
+              "cal-border-subtle": "transparent",
+              "cal-brand-emphasis": "#c9a961",
+              "cal-bg-muted": "#f6f1e8",
+            },
+          },
+        });
+      </script>
     </section>
   </main>
 
@@ -215,15 +256,16 @@ const description =
     font-weight: 300;
     font-size: clamp(1.6rem, 2.8vw, 2.25rem);
     line-height: 1.2;
-    margin: 0 0 2rem;
+    margin: 0 0 0.75rem;
   }
 
-  .lede {
+  .opening__subtitle {
     font-family: var(--serif);
     font-style: italic;
-    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-    line-height: 1.4;
-    margin: 0 0 2rem;
+    font-size: 1.1rem;
+    color: var(--accent);
+    opacity: 1;
+    margin: 0 0 1.75rem;
   }
 
   .opening p {
@@ -232,12 +274,8 @@ const description =
     opacity: 0.85;
   }
 
-  .opening p:last-of-type {
-    margin-bottom: 2rem;
-  }
-
-  .opening .btn {
-    margin-top: 0.5rem;
+  .opening p:last-child {
+    margin-bottom: 0;
   }
 
   /* ---------- PILLARS ---------- */
@@ -287,7 +325,7 @@ const description =
     font-weight: 300;
     font-size: clamp(1.6rem, 2.8vw, 2.25rem);
     line-height: 1.2;
-    margin: 0 0 2rem;
+    margin: 0 0 0.75rem;
   }
 
   .pillar p {
@@ -296,49 +334,86 @@ const description =
     opacity: 0.85;
   }
 
-  .pillar .btn {
-    margin-top: 0.5rem;
-  }
-
-  /* ---------- COVER LIST ---------- */
+  /* ---------- COVER LIST (centered + interactive) ---------- */
   .cover-list {
     list-style: none;
     padding: 0;
     margin: 0 auto 1rem;
     max-width: 36rem;
-    text-align: left;
+    text-align: center;
   }
 
   .cover-list li {
+    display: inline-block;
     font-size: 1.05rem;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--rule);
+    padding: 0.5rem 1rem;
+    margin: 0.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 2rem;
     opacity: 0.85;
+    cursor: default;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
   }
 
-  .cover-list li:last-child {
-    border-bottom: none;
+  .cover-list li:hover {
+    background: var(--accent);
+    color: var(--ink);
+    border-color: var(--accent);
+    opacity: 1;
   }
 
-  /* ---------- PULL QUOTE ---------- */
-  .pull {
-    padding: 8rem 2rem;
+  /* ---------- INTAKE / BOOKING (dark CTA) ---------- */
+  .cta {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 6rem 2rem;
     text-align: center;
-    border-top: 1px solid var(--rule);
   }
 
-  .pull__quote {
+  .cta__inner {
+    max-width: 42rem;
+    margin: 0 auto;
+  }
+
+  .cta .eyebrow {
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+
+  .cta__title {
     font-family: var(--serif);
     font-weight: 300;
-    font-size: clamp(2rem, 5vw, 3.75rem);
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    margin: 0;
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    line-height: 1.2;
+    margin: 0 0 1.25rem;
   }
 
-  .pull__quote em {
+  .cta__body {
+    font-family: var(--serif);
     font-style: italic;
-    color: var(--accent);
+    font-size: 1.1rem;
+    line-height: 1.55;
+    opacity: 0.85;
+    margin: 0 0 2rem;
+  }
+
+    .cta__or {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    opacity: 0.6;
+    margin: 2.5rem 0 2rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(246, 241, 232, 0.15);
+    max-width: 20rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta__embed {
+    max-width: 56rem;
+    margin: 2.5rem auto 0;
+    min-height: 640px;
   }
 
   /* ---------- RESPONSIVE ---------- */
@@ -348,13 +423,20 @@ const description =
     }
 
     .opening,
-    .pillars {
-      padding: 4rem 1.5rem;
+    .pillars,
+    .cta {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
     }
 
     .pillar p,
     .cover-list li {
       font-size: 1rem;
+    }
+
+    .cover-list li {
+      padding: 0.4rem 0.85rem;
+      margin: 0.2rem;
     }
   }
 </style>

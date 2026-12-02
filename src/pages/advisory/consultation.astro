@@ -1,0 +1,252 @@
+---
+// src/pages/advisory/consultation.astro
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PrimaryNav from "../../components/PrimaryNav.astro";
+import Footer from "../../components/Footer.astro";
+
+const description =
+  "Book an advisory consultation with Infinae. Select a time and complete payment to confirm.";
+
+const fee = "R600";
+const duration = "60 minutes";
+---
+
+<BaseLayout title="Advisory Consultation" description={description}>
+  <PrimaryNav />
+
+  <main id="main" class="page">
+    <!-- HEADER -->
+    <header class="header">
+      <p class="eyebrow">Advisory Consultation</p>
+      <h1 class="header__title">
+        Book your<br /><em>consultation</em>
+      </h1>
+
+      <dl class="meta">
+        <div>
+          <dt>Duration</dt>
+          <dd>{duration}</dd>
+        </div>
+        <div>
+          <dt>Consultation Fee</dt>
+          <dd>{fee}</dd>
+        </div>
+      </dl>
+
+      <p class="header__lede">
+        A focused conversation about your business, the problem you're solving and
+        whether Infinae is the right fit. We listen first, then recommend only what
+        will move the operation forward.
+      </p>
+    </header>
+
+    <!-- STEP 1 — CALENDAR -->
+    <section class="step" id="book" aria-labelledby="book-title">
+      <div class="step__inner">
+        <p class="step__number">1</p>
+        <h2 id="book-title" class="step__title">Choose your consultation time</h2>
+        <p class="step__note">
+          Select a date and time below. Your booking is held pending confirmation
+          once payment is received.
+        </p>
+      </div>
+
+      <div id="cal-inline" style="max-width: 56rem; margin: 2rem auto 0; min-height: 640px;"></div>
+
+      <script is:inline>
+        (function (C, A, L) {
+          let p = function (a, ar) { a.q.push(ar); };
+          let d = C.document;
+          C.Cal = C.Cal || function () {
+            let cal = C.Cal;
+            let ar = arguments;
+            if (!cal.loaded) {
+              cal.ns = {};
+              cal.q = cal.q || [];
+              d.head.appendChild(d.createElement("script")).src = A;
+              cal.loaded = true;
+            }
+            if (ar[0] === L) {
+              const api = function () { p(api, arguments); };
+              const namespace = ar[1];
+              api.q = api.q || [];
+              if (typeof namespace === "string") {
+                cal.ns[namespace] = cal.ns[namespace] || api;
+                p(cal.ns[namespace], ar);
+                p(cal, ["initNamespace", namespace]);
+              } else p(cal, ar);
+              return;
+            }
+            p(cal, ar);
+          };
+        })(window, "https://app.cal.com/embed/embed.js", "init");
+
+        Cal("init", "consultation", { origin: "https://cal.com" });
+
+        // Use just the username/event-slug, not the full URL [citation:2]
+        Cal.ns.consultation("inline", {
+          elementOrSelector: "#cal-inline",
+          config: {
+            layout: "month_view",
+            theme: "light",
+          },
+          calLink: "infinae/advisory-with-rinae",
+        });
+
+        // Apply brand styling via CSS variables and UI config [citation:1][citation:4]
+        Cal.ns.consultation("ui", {
+          theme: "light",
+          hideEventTypeDetails: false,
+          layout: "month_view",
+          cssVarsPerTheme: {
+            light: {
+              "cal-brand": "#c9a961",          // Infinae gold accent
+              "cal-text": "#1a1715",           // Ink
+              "cal-text-emphasis": "#1a1715",  // Ink
+              "cal-bg": "#f6f1e8",             // Paper
+              "cal-bg-emphasis": "#ede5d5",    // Paper-deep
+              "cal-border": "rgba(26, 23, 21, 0.12)", // Rule
+              "cal-border-booker": "rgba(26, 23, 21, 0.12)",
+              "cal-border-subtle": "transparent",
+            },
+          },
+        });
+      </script>
+    </section>
+
+    <!-- STEP 2 — PAYMENT -->
+    <section class="step step--alt" aria-labelledby="pay-title">
+      <div class="step__inner">
+        <p class="step__number">2</p>
+        <h2 id="pay-title" class="step__title">Complete payment</h2>
+
+        <div class="fee">
+          <p class="fee__label">Consultation Fee</p>
+          <p class="fee__amount">{fee}</p>
+        </div>
+
+        <p class="step__note">
+          Once payment is received, your booking will be confirmed and you will receive a
+          calendar invite with the appointment details. If you have any questions, please email us at accounts@infinae.co.za
+        </p>
+
+        <a
+          href="https://pay.yoco.com/r/8QqVgM"
+          class="btn btn--primary"
+          target="_blank"
+          rel="noopener"
+        >
+          Pay here
+        </a>
+
+        <p class="step__small">
+          Secure payment. You'll be redirected back here after payment.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .page { background: var(--paper); color: var(--ink); }
+
+  .eyebrow {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 1.5rem;
+  }
+
+  /* ---------- HEADER ---------- */
+  .header {
+    padding: 9rem 2rem 4rem; text-align: center;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .header__title {
+    font-family: var(--serif); font-weight: 300;
+    font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+    line-height: 1.05; letter-spacing: -0.02em;
+    margin: 0 0 2rem;
+  }
+
+  .header__title em { font-style: italic; color: var(--accent); }
+
+  .meta {
+    display: flex; justify-content: center; gap: 3rem;
+    margin: 0 0 2.5rem; flex-wrap: wrap;
+  }
+
+  .meta div { text-align: center; }
+
+  .meta dt {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    opacity: 0.55; margin-bottom: 0.35rem;
+  }
+
+  .meta dd {
+    margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.2rem;
+  }
+
+  .header__lede {
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    line-height: 1.55; max-width: 52ch;
+    margin: 0 auto; opacity: 0.85;
+  }
+
+  /* ---------- STEPS ---------- */
+  .step { padding: 6rem 2rem; }
+
+  .step--alt {
+    background: var(--paper-deep);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .step__inner {
+    max-width: 48rem; margin: 0 auto; text-align: center;
+  }
+
+  .step__number {
+    font-family: var(--serif); font-style: italic;
+    font-size: 2rem; color: var(--accent);
+    margin: 0 0 0.5rem;
+  }
+
+  .step__title {
+    font-family: var(--serif); font-weight: 300;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.2; margin: 0 0 1.25rem;
+  }
+
+  .step__note {
+    font-size: 1.05rem; line-height: 1.7; opacity: 0.85;
+    max-width: 46ch; margin: 0 auto 2rem;
+  }
+
+  .step__small {
+    font-size: 0.85rem; font-style: italic;
+    opacity: 0.6; margin: 1.25rem 0 0;
+  }
+
+  /* ---------- FEE ---------- */
+  .fee { margin: 0 0 2rem; }
+
+  .fee__label {
+    font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 0.5rem;
+  }
+
+  .fee__amount {
+    font-family: var(--serif); font-weight: 300;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    line-height: 1; margin: 0;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 600px) {
+    .header { padding: 7rem 1.5rem 3rem; }
+    .step { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+</style>
